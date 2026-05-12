@@ -1,0 +1,219 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column; /* Stack: Brand -> Profile -> Nav -> Footer */
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-sidebar);
+  padding: 20px 0 0; /* Padding top only, footer handles bottom */
+  box-sizing: border-box;
+  transition: background 0.3s, border-color 0.3s;
+  z-index: 100;
+}
+.sidebar__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%; /* <-- Changed from 10px to 50% for a perfect circle */
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* Brand Section */
+.sidebar__brand {
+  padding: 0 24px 12px; /* Reduced bottom padding from 20px to 12px */
+  flex-shrink: 0;
+}
+
+.sidebar__brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.2; /* Tightened line height */
+}
+
+.sidebar__brand-sub {
+  display: block;
+  font-size: 11px; /* Dropped from 12px to 11px to save a little space */
+  color: var(--text-muted);
+  margin-top: 2px; /* Pulls the subtitle slightly closer to the title */
+}
+
+/* Profile Card */
+/* Profile Card Container */
+.sidebar__profile {
+  display: flex;
+  align-items: center; /* This centers the Avatar and Text vertically */
+  gap: 10px;
+  margin: 0 12px 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-main);
+  flex-shrink: 0;
+}
+
+/* The Avatar Circle */
+.sidebar__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0; /* CRITICAL: Prevents the circle from squishing into an oval */
+}
+
+/* Text Wrapper */
+.sidebar__profile-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden; /* Required for the text ellipsis to work */
+  width: 100%;
+}
+
+/* Name */
+.sidebar__profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0; /* CRITICAL: Removes default paragraph spacing */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Email */
+.sidebar__profile-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0; /* Adds a tiny 2px gap right under the name */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Navigation List - THE SLIDE FIX */
+.sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px;
+  /* Add these two lines to allow the System section to push to the bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__section {
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--sidebar-section-bg);
+  border: 1px solid var(--sidebar-section-border);
+}
+
+.sidebar__section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 12px 8px;
+}
+
+/* Bottom Actions - THE LIFT FIX */
+.sidebar__footer {
+  margin-top: auto; 
+  padding: 12px 12px 32px; /* 32px lifts it from the bottom */
+  background: var(--bg-sidebar);
+  flex-shrink: 0;
+  /* Removed border-top so it looks cleaner with the pill-shaped card */
+}
+
+/* Override for the footer section to remove inner borders */
+.sidebar__section--footer {
+  /* We remove the transparent overrides so it acts like a normal section card */
+  margin-bottom: 0; /* Keeps it flush at the bottom */
+}
+
+/* General Nav Items */
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  margin-bottom: 2px;
+}
+
+.sidebar__item span {
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.sidebar__item:hover {
+  background: var(--sidebar-hover);
+  color: var(--text-main);
+}
+
+.sidebar__item--active {
+  background: var(--sidebar-active-bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Action Specifics */
+.sidebar__theme-toggle {
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  margin-bottom: 4px;
+}
+
+.sidebar__logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--danger);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.sidebar__logout:hover {
+  background: var(--danger-soft);
+}
+/* Apply the glass blur to your sidebar and standard layout cards/sections */
+.sidebar, 
+section, 
+.sidebar__profile,
+.sidebar__section {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); /* Safari support */
+}
